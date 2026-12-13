@@ -49,7 +49,12 @@ a:focus-visible{outline:4px solid #E8B33A;outline-offset:3px}
 <a href="Card.dc.html" style="margin-top: 22px; display: flex; align-items: center; justify-content: center; gap: 10px; height: 60px; border-radius: 30px; background: #C8102E; color: #fff; text-decoration: none; font-family: 'Lilita One', Fredoka, sans-serif; font-size: 23px; box-shadow: 0 5px 0 #8E0B20">
 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"></path></svg>Save my gift card</a>
 <div style="margin-top: 16px; display: flex; gap: 12px">
+<sc-if value="{{hasAgain}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{again}}" style="flex: 1; height: 52px; border-radius: 26px; border: 0; background: #1F6B3A; color: #fff; font: 700 18px Fredoka, sans-serif; box-shadow: 0 4px 0 #14492A; cursor: pointer">Spin again</button>
+</sc-if>
+<sc-if value="{{noAgain}}" hint-placeholder-val="{{ true }}">
 <a href="Slots.dc.html" style="flex: 1; display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 26px; background: #1F6B3A; color: #fff; text-decoration: none; font-weight: 700; font-size: 18px; box-shadow: 0 4px 0 #14492A">Spin again</a>
+</sc-if>
 <a href="Main.dc.html" style="flex: 1; display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 26px; background: #FFFDF7; color: #1F6B3A; border: 3px solid #1F6B3A; text-decoration: none; font-weight: 700; font-size: 18px; box-sizing: border-box">Back to start</a>
 </div>
 </div>
@@ -64,7 +69,7 @@ a:focus-visible{outline:4px solid #E8B33A;outline-offset:3px}
 </svg>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"onAgain":{"editor":null},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
 renderVals() {
 const cols = ['#C8102E', '#1F6B3A', '#E8B33A', '#2A7A45', '#E01A3C'];
@@ -76,7 +81,8 @@ const side = rnd() < 0.5, x = Math.round(side ? rnd() * 40 : 336 + rnd() * 40), 
 confetti.push({ style: 'position: absolute; left: ' + x + 'px; top: ' + y + 'px; width: ' + w + 'px; height: ' + (w * 2) + 'px; border-radius: 2px; background: ' + cols[i % 5] + '; transform: rotate(' + r + 'deg); opacity: 0.85;' });
 }
 const gifts = [[10, 52, 44, 40, '#1F6B3A', '#C8102E'], [60, 62, 34, 30, '#E8B33A', '#C8102E'], [300, 56, 40, 36, '#C8102E', '#E8B33A'], [346, 50, 36, 42, '#1F6B3A', '#E8B33A']].map(([x, y, w, h, c, r]) => ({ x, y, w, h, c, r, rx: x + w / 2 - 4, bx: x + w / 2 }));
-return { confetti, gifts, elfSize: 128 };
+const again = this.props.onAgain;
+return { confetti, gifts, elfSize: 128, again, hasAgain: !!again, noAgain: !again };
 }
 }
 </script>
