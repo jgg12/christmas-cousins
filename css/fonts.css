@@ -1,0 +1,13 @@
+/* Both fonts are free to use and share. Their licenses are in assets/fonts/. */
+@font-face {
+  font-family: 'Lilita One';
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/lilita-one.woff2') format('woff2');
+}
+@font-face {
+  font-family: Fredoka;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../assets/fonts/fredoka.woff2') format('woff2');
+}
