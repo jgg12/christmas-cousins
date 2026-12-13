@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cousin finder</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Lilita+One&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F6B3A}a:hover{color:#14492A}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:4px solid #E8B33A;outline-offset:3px}
+@keyframes blink{50%{opacity:.3}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #FFF6E5; font-family: Fredoka, system-ui, sans-serif; color: #3A2418">
+<svg viewBox="0 0 390 100" width="390" height="100" style="position: absolute; top: 0; left: 0" aria-hidden="true">
+<sc-for list="{{needles}}" as="n" hint-placeholder-count="30">
+<circle cx="{{n.x}}" cy="{{n.y}}" r="{{n.r}}" fill="{{n.c}}"></circle>
+</sc-for>
+<sc-for list="{{lights}}" as="l" hint-placeholder-count="12">
+<circle cx="{{l.x}}" cy="{{l.y}}" r="4" fill="#FFE08A"></circle>
+</sc-for>
+<sc-for list="{{balls}}" as="b" hint-placeholder-count="4">
+<line x1="{{b.x}}" y1="{{b.top}}" x2="{{b.x}}" y2="{{b.y}}" stroke="#B8902E" stroke-width="1.5"></line>
+<circle cx="{{b.x}}" cy="{{b.y}}" r="{{b.r}}" fill="#C8102E"></circle>
+<circle cx="{{b.hx}}" cy="{{b.hy}}" r="3" fill="#fff" opacity="0.6"></circle>
+</sc-for>
+</svg>
+
+<button aria-label="Sound is off. Tap to turn on." style="position: absolute; top: 96px; right: 14px; width: 44px; height: 44px; border-radius: 22px; border: 2px solid #1F6B3A; background: #FFFDF7; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1F6B3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"></path><path d="m22 9-6 6"></path><path d="m16 9 6 6"></path></svg>
+</button>
+
+<div style="position: absolute; top: 128px; left: 40px; right: 40px; background: #FFFDF7; border-radius: 30px; box-shadow: 0 0 0 6px #fff, 0 9px 0 6px #E9D7B4; padding: 30px 12px 18px; text-align: center">
+<svg viewBox="0 0 160 70" width="120" height="52" style="position: absolute; top: -32px; left: 50%; margin-left: -60px" aria-hidden="true">
+<ellipse cx="22" cy="40" rx="24" ry="11" fill="#1F6B3A" transform="rotate(-20 22 40)"></ellipse>
+<ellipse cx="138" cy="40" rx="24" ry="11" fill="#1F6B3A" transform="rotate(20 138 40)"></ellipse>
+<circle cx="44" cy="50" r="7" fill="#C8102E"></circle><circle cx="116" cy="50" r="7" fill="#C8102E"></circle>
+<path d="M80 34 Q52 6 46 26 Q44 44 80 38 Z" fill="#C8102E"></path>
+<path d="M80 34 Q108 6 114 26 Q116 44 80 38 Z" fill="#C8102E"></path>
+<path d="M76 38 L62 66 L72 62 L76 70 L80 40 Z" fill="#A00D25"></path>
+<path d="M84 38 L98 66 L88 62 L84 70 L80 40 Z" fill="#A00D25"></path>
+<rect x="72" y="28" width="16" height="14" rx="5" fill="#E01A3C"></rect>
+</svg>
+<h1 style="margin: 0; font-family: 'Lilita One', Fredoka, sans-serif; font-weight: 400; line-height: 1">
+<span style="display: block; font-size: 30px; color: #1F6B3A">Merry Christmas,</span>
+<span style="display: block; font-size: 50px; color: #C8102E">Cousins!</span>
+</h1>
+<div style="margin: 10px auto 0; width: 220px; background: #1F6B3A; color: #fff; font-weight: 700; font-size: 17px; padding: 7px 0; clip-path: polygon(0 0, 100% 0, 93% 50%, 100% 100%, 0 100%, 7% 50%)">Gift Exchange 2026</div>
+</div>
+
+<div style="position: absolute; top: 322px; left: 24px; right: 24px; display: flex; flex-direction: column; gap: 6px">
+<label for="who" style="font-weight: 700; font-size: 18px; color: #1F6B3A">Who are you?</label>
+<div style="position: relative">
+<select id="who" value="{{giver}}" onChange="{{choose}}" disabled="{{busy}}" style="width: 100%; height: 56px; border-radius: 16px; border: 3px solid #1F6B3A; background: #FFFDF7; padding: 0 48px 0 16px; font: 600 20px Fredoka, sans-serif; color: #3A2418; appearance: none; -webkit-appearance: none; cursor: pointer">
+<option value="">Pick your name</option>
+<sc-for list="{{names}}" as="n" hint-placeholder-count="8">
+<option value="{{n}}">{{n}}</option>
+</sc-for>
+</select>
+<svg viewBox="0 0 24 24" width="24" height="24" style="position: absolute; right: 16px; top: 16px; pointer-events: none" fill="none" stroke="#1F6B3A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+</div>
+</div>
+
+<div style="position: absolute; top: 432px; left: 30px; width: 286px; height: 226px; background: #C8102E; border: 6px solid #E8B33A; border-radius: 30px; box-shadow: 0 9px 0 #8E0B20; box-sizing: border-box">
+<sc-for list="{{bulbs}}" as="b" hint-placeholder-count="24">
+<span aria-hidden="true" style="{{b.style}}"></span>
+</sc-for>
+<div style="position: absolute; top: 14px; left: 50%; transform: translateX(-50%); background: #FFFDF7; border-radius: 12px; padding: 3px 14px; font-family: 'Lilita One', Fredoka, sans-serif; font-size: 18px; color: #C8102E; white-space: nowrap; box-shadow: 0 3px 0 #B8902E">Santa's Cousin Slot</div>
+<div style="position: absolute; top: 52px; left: 22px; right: 22px; height: 144px; border-radius: 16px; background: #FFFDF7; overflow: hidden; box-shadow: inset 0 10px 14px rgba(0,0,0,0.28), inset 0 -10px 14px rgba(0,0,0,0.28), 0 0 0 4px #8E0B20">
+<div style="{{reelStyle}}">
+<sc-for list="{{reel}}" as="r" hint-placeholder-count="30">
+<div style="height: 56px; display: flex; align-items: center; justify-content: center; font-family: 'Lilita One', Fredoka, sans-serif; font-size: 32px; line-height: 1; color: {{r.color}}">{{r.name}}</div>
+</sc-for>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 44px; height: 56px; border-top: 3px solid #E8B33A; border-bottom: 3px solid #E8B33A; box-sizing: border-box; pointer-events: none"></div>
+</div>
+</div>
+
+<button onClick="{{spin}}" aria-label="Pull the lever" disabled="{{cantSpin}}" style="position: absolute; top: 452px; left: 318px; width: 52px; height: 190px; padding: 0; border: 0; background: none; cursor: pointer">
+<svg viewBox="0 0 52 190" width="52" height="190" aria-hidden="true">
+<rect x="0" y="130" width="26" height="40" rx="8" fill="#8E0B20"></rect>
+<g style="{{leverStyle}}">
+<rect x="14" y="40" width="10" height="112" rx="5" fill="#FFFDF7"></rect>
+<path d="M14 56h10M14 76h10M14 96h10M14 116h10M14 136h10" stroke="#C8102E" stroke-width="7"></path>
+<circle cx="19" cy="30" r="18" fill="#C8102E"></circle>
+<circle cx="13" cy="24" r="5" fill="#fff" opacity="0.5"></circle>
+</g>
+</svg>
+</button>
+
+<div style="position: absolute; top: 686px; left: 22px; right: 22px; text-align: center">
+<sc-if value="{{notDone}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{spin}}" disabled="{{cantSpin}}" style="{{btnStyle}}">{{btnLabel}}</button>
+<p style="margin: 10px 0 0; font-size: 16px; font-weight: 500">{{hint}}</p>
+</sc-if>
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+<div style="animation: pop .5s ease-out">
+<p style="margin: 0; font-size: 19px; font-weight: 600; line-height: 1.3">{{giver}}, you're giving a gift to <span style="font-family: 'Lilita One', Fredoka, sans-serif; font-size: 28px; color: #C8102E">{{match}}!</span></p>
+<p style="margin: 2px 0 0; font-size: 16px; font-weight: 600; color: #1F6B3A">Shh... it's a secret!</p>
+</div>
+<div style="margin-top: 12px; display: flex; gap: 10px">
+<a href="FinderCard.dc.html" style="flex: 1; display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 26px; background: #C8102E; color: #fff; text-decoration: none; font-weight: 700; font-size: 17px; box-shadow: 0 4px 0 #8E0B20">Save my card</a>
+<button onClick="{{spin}}" style="flex: 1; height: 52px; border-radius: 26px; background: #FFFDF7; color: #1F6B3A; border: 3px solid #1F6B3A; font: 700 17px Fredoka, sans-serif; cursor: pointer">Spin again</button>
+</div>
+</sc-if>
+</div>
+<p aria-live="polite" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); margin: 0">{{announce}}</p>
+<p style="position: absolute; top: 412px; left: 0; right: 0; margin: 0; text-align: center; font-size: 13px; line-height: 1.2; color: #6B5444">Practice results only. Real pairings come in Phase 4.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"startDone":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { giver: 'Claire', phase: p.startDone ? 'done' : 'idle' }; this.timers = []; }
+componentWillUnmount() { this.timers.forEach(clearTimeout); }
+renderVals() {
+const names = ['Jack', 'Jo', 'Claire', 'Sam', 'Isabel', 'Felicity', 'Felix', 'Miles'];
+const blocked = { Jack: 'Jo', Jo: 'Jack', Claire: 'Sam', Sam: 'Claire', Isabel: 'Felicity', Felicity: 'Isabel', Felix: 'Miles', Miles: 'Felix' };
+const practice = { Jack: 'Claire', Claire: 'Isabel', Isabel: 'Felix', Felix: 'Jo', Jo: 'Sam', Sam: 'Felicity', Felicity: 'Miles', Miles: 'Jack' };
+const { giver, phase } = this.state;
+const pool = giver ? names.filter((n) => n !== giver && n !== blocked[giver]) : names;
+const match = practice[giver] || '';
+const loops = 6, row = 56, pad = 44;
+const reel = [];
+for (let r = 0; r < loops; r++) pool.forEach((n, i) => reel.push({ name: n, color: i % 2 ? '#C8102E' : '#1F6B3A' }));
+const target = (loops - 1) * pool.length + Math.max(0, pool.indexOf(match));
+const moved = phase === 'spin' || phase === 'done';
+const busy = phase === 'reset' || phase === 'spin';
+const spin = () => {
+if (busy || !giver) return;
+this.timers.forEach(clearTimeout);
+this.setState({ phase: 'reset' });
+this.timers = [setTimeout(() => this.setState({ phase: 'spin' }), 60), setTimeout(() => this.setState({ phase: 'done' }), 4800)];
+};
+const needles = [];
+for (let i = 0; i <= 40; i++) {
+const x = i * 10, y = 20 + 24 * Math.abs(Math.sin((x / 390) * Math.PI * 2));
+needles.push({ x, y: y - 6, r: 15, c: '#174F2B' }, { x: x + 5, y: y + 4, r: 11, c: i % 2 ? '#2A7A45' : '#1F6B3A' });
+}
+needles.push({ x: 0, y: 0, r: 38, c: '#174F2B' }, { x: 390, y: 0, r: 38, c: '#174F2B' }, { x: 195, y: 0, r: 24, c: '#174F2B' });
+const lights = [];
+for (let i = 0; i < 14; i++) { const x = 14 + i * 28; lights.push({ x, y: 24 + 24 * Math.abs(Math.sin((x / 390) * Math.PI * 2)) }); }
+const balls = [[60, 70, 10], [140, 66, 8], [250, 68, 9], [330, 72, 11]].map(([x, y, r]) => ({ x, y, r, top: y - 24, hx: x - r / 3, hy: y - r / 3 }));
+const bulbs = [];
+for (let i = 0; i < 8; i++) { bulbs.push([10 + i * 36, 4]); bulbs.push([10 + i * 36, 200]); }
+for (let i = 1; i < 5; i++) { bulbs.push([3, 4 + i * 39]); bulbs.push([259, 4 + i * 39]); }
+return {
+names, giver, match, needles, lights, balls,
+bulbs: bulbs.map(([x, y], i) => ({ style: 'position: absolute; left: ' + x + 'px; top: ' + y + 'px; width: 11px; height: 11px; border-radius: 6px; background: ' + (i % 2 ? '#FFFDF7' : '#FFE08A') + '; box-shadow: 0 0 6px #FFE08A;' + (busy ? ' animation: blink .45s ' + (i % 2 ? '.22s' : '0s') + ' infinite;' : '') })),
+reel,
+reelStyle: 'transform: translateY(' + (moved ? pad - target * row : pad) + 'px); transition: ' + (phase === 'spin' ? 'transform 4.4s cubic-bezier(.12,.6,.18,1)' : 'none') + ';',
+leverStyle: 'transform-origin: 19px 152px; transition: transform .35s; transform: rotate(' + (busy ? '28deg' : '0deg') + ');',
+busy, cantSpin: busy || !giver,
+btnLabel: busy ? 'Spinning...' : 'Cousin finder',
+btnStyle: 'width: 100%; height: 66px; border-radius: 33px; border: 0; cursor: ' + (busy || !giver ? 'default' : 'pointer') + '; background: ' + (busy || !giver ? '#7D9C88' : '#1F6B3A') + '; color: #fff; font-family: Lilita One, Fredoka, sans-serif; font-size: 30px; box-shadow: 0 6px 0 #14492A;',
+hint: !giver ? 'Pick your name first.' : (busy ? 'Here we go...' : 'Tap Cousin finder or pull the lever!'),
+done: phase === 'done', notDone: phase !== 'done',
+announce: phase === 'done' ? giver + ', you are giving a gift to ' + match + '.' : '',
+choose: (e) => this.setState({ giver: e.target.value, phase: 'idle' }),
+spin
+};
+}
+}
+</script>
+</body>
+</html>

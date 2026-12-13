@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Welcome screen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Lilita+One&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#C8102E}a:hover{color:#8E0B20}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #FFF6E5; font-family: Fredoka, system-ui, sans-serif; color: #3A2418">
+<svg viewBox="0 0 390 110" width="390" height="110" style="position: absolute; top: 0; left: 0" aria-hidden="true">
+<sc-for list="{{needles}}" as="n" hint-placeholder-count="30">
+<circle cx="{{n.x}}" cy="{{n.y}}" r="{{n.r}}" fill="{{n.c}}"></circle>
+</sc-for>
+<sc-for list="{{lights}}" as="l" hint-placeholder-count="12">
+<circle cx="{{l.x}}" cy="{{l.y}}" r="4" fill="#FFE08A"></circle>
+</sc-for>
+<sc-for list="{{balls}}" as="b" hint-placeholder-count="5">
+<line x1="{{b.x}}" y1="{{b.top}}" x2="{{b.x}}" y2="{{b.y}}" stroke="#B8902E" stroke-width="1.5"></line>
+<circle cx="{{b.x}}" cy="{{b.y}}" r="{{b.r}}" fill="#C8102E"></circle>
+<circle cx="{{b.hx}}" cy="{{b.hy}}" r="3" fill="#fff" opacity="0.6"></circle>
+</sc-for>
+</svg>
+
+<button aria-label="Sound is off. Tap to turn on." style="position: absolute; top: 104px; right: 16px; width: 44px; height: 44px; border-radius: 22px; border: 2px solid #1F6B3A; background: #FFFDF7; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1F6B3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"></path><path d="m22 9-6 6"></path><path d="m16 9 6 6"></path></svg>
+</button>
+
+<div style="position: absolute; top: 150px; left: 24px; right: 24px; background: #FFFDF7; border-radius: 36px; box-shadow: 0 0 0 6px #fff, 0 10px 0 6px #E9D7B4; padding: 44px 16px 26px; text-align: center">
+<svg viewBox="0 0 160 70" width="150" height="66" style="position: absolute; top: -40px; left: 50%; margin-left: -75px" aria-hidden="true">
+<ellipse cx="22" cy="40" rx="24" ry="11" fill="#1F6B3A" transform="rotate(-20 22 40)"></ellipse>
+<ellipse cx="138" cy="40" rx="24" ry="11" fill="#1F6B3A" transform="rotate(20 138 40)"></ellipse>
+<circle cx="44" cy="50" r="7" fill="#C8102E"></circle><circle cx="34" cy="56" r="6" fill="#C8102E"></circle>
+<circle cx="116" cy="50" r="7" fill="#C8102E"></circle><circle cx="126" cy="56" r="6" fill="#C8102E"></circle>
+<path d="M80 34 Q52 6 46 26 Q44 44 80 38 Z" fill="#C8102E"></path>
+<path d="M80 34 Q108 6 114 26 Q116 44 80 38 Z" fill="#C8102E"></path>
+<path d="M76 38 L62 66 L72 62 L76 70 L80 40 Z" fill="#A00D25"></path>
+<path d="M84 38 L98 66 L88 62 L84 70 L80 40 Z" fill="#A00D25"></path>
+<rect x="72" y="28" width="16" height="14" rx="5" fill="#E01A3C"></rect>
+</svg>
+<h1 style="margin: 0; font-family: 'Lilita One', Fredoka, sans-serif; font-weight: 400; line-height: 1.0">
+<span style="display: block; font-size: 36px; color: #1F6B3A">Merry Christmas,</span>
+<span style="display: block; font-size: 60px; color: #C8102E">Cousins!</span>
+</h1>
+<div style="margin: 14px auto 0; width: 270px; background: #1F6B3A; color: #fff; font-weight: 700; font-size: 19px; padding: 9px 0; clip-path: polygon(0 0, 100% 0, 94% 50%, 100% 100%, 0 100%, 6% 50%)">Gift Exchange 2026</div>
+</div>
+
+<div style="position: absolute; top: 330px; right: 8px; width: 88px; height: 88px; border-radius: 50%; background: #1F6B3A; transform: rotate(12deg); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 0 #14492A">
+<div style="width: 76px; height: 76px; border-radius: 50%; border: 2px dashed #FFFDF7; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; font-weight: 700; font-size: 14px; line-height: 1.1">8 cousins,<br>1 secret!</div>
+</div>
+
+<div style="position: absolute; top: 452px; left: 36px; right: 36px; text-align: center">
+<p style="margin: 0; font-size: 20px; line-height: 1.45; font-weight: 600">Find out which cousin you're giving a special Christmas gift to this year!</p>
+<a href="Pick.dc.html" style="margin-top: 36px; display: flex; align-items: center; justify-content: center; height: 64px; border-radius: 32px; background: #C8102E; color: #fff; text-decoration: none; font-family: 'Lilita One', Fredoka, sans-serif; font-size: 26px; box-shadow: 0 6px 0 #8E0B20">Let's Get Started!</a>
+
+</div>
+
+<svg viewBox="0 0 390 120" width="390" height="120" style="position: absolute; bottom: 0; left: 0" aria-hidden="true">
+<path d="M0 50 Q100 10 200 40 Q300 70 390 30 L390 120 L0 120 Z" fill="#FFFFFF"></path>
+<path d="M0 70 Q120 40 240 64 Q320 80 390 58 L390 120 L0 120 Z" fill="#EEF4F7"></path>
+</svg>
+<div style="position: absolute; bottom: 22px; left: 8px; right: 8px; display: flex; justify-content: space-between; align-items: flex-end">
+<sc-for list="{{elves}}" as="e" hint-placeholder-count="8">
+<dc-import name="Elf" size="{{e.size}}" hat="{{e.hat}}" tunic="{{e.tunic}}" skin="{{e.skin}}" hair="{{e.hair}}" hint-size="46px,58px"></dc-import>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const needles = [];
+for (let i = 0; i <= 40; i++) {
+const x = i * 10;
+const y = 22 + 26 * Math.abs(Math.sin((x / 390) * Math.PI * 2));
+needles.push({ x, y: y - 6, r: 15, c: '#174F2B' });
+needles.push({ x: x + 5, y: y + 4, r: 11, c: i % 2 ? '#2A7A45' : '#1F6B3A' });
+}
+needles.push({ x: 0, y: 0, r: 40, c: '#174F2B' }, { x: 390, y: 0, r: 40, c: '#174F2B' }, { x: 195, y: 0, r: 26, c: '#174F2B' });
+const lights = [];
+for (let i = 0; i < 14; i++) { const x = 14 + i * 28; lights.push({ x, y: 26 + 26 * Math.abs(Math.sin((x / 390) * Math.PI * 2)) }); }
+const balls = [[60, 74, 11], [140, 70, 9], [250, 72, 10], [330, 76, 12]].map(([x, y, r]) => ({ x, y, r, top: y - 26, hx: x - r / 3, hy: y - r / 3 }));
+const hair = ['#7A4A2A', '#E2B25C', '#3B2416', '#A0522D', '#2A1A12', '#C98B4A', '#5A3420', '#E2B25C'];
+const skin = ['#F6CFAE', '#EBC09A', '#F6CFAE', '#D9A57E', '#F6CFAE', '#EBC09A', '#F6CFAE', '#D9A57E'];
+const elves = hair.map((h, i) => ({ size: 46, hair: h, skin: skin[i], hat: i % 2 ? '#C8102E' : '#1F6B3A', tunic: i % 2 ? '#1F6B3A' : '#C8102E' }));
+return { needles, lights, balls, elves };
+}
+}
+</script>
+</body>
+</html>

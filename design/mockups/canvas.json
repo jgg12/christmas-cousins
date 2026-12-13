@@ -1,0 +1,181 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Card.dc.html": {
+      "h": 675,
+      "page": "game-show",
+      "title": "Gift card (PNG, shown at half size)",
+      "w": 540,
+      "x": 0,
+      "y": 1084
+    },
+    "Elf.dc.html": {
+      "h": 150,
+      "page": "game-show",
+      "title": "Placeholder elf",
+      "w": 120,
+      "x": 1580,
+      "y": 1084
+    },
+    "Finder.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "finder",
+      "radius": 40,
+      "title": "Cousin finder (try it)",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "FinderCard.dc.html": {
+      "h": 675,
+      "page": "finder",
+      "title": "Gift card, name tags (half size)",
+      "w": 540,
+      "x": 940,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "game-show",
+      "radius": 40,
+      "title": "1. Welcome",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "Pick.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "game-show",
+      "radius": 40,
+      "title": "2. Who are you?",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "Result.dc.html": {
+      "h": 844,
+      "page": "finder",
+      "radius": 40,
+      "title": "After the spin",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "Reveal.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "game-show",
+      "radius": 40,
+      "title": "4. Gift reveal",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "Slots.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "game-show",
+      "radius": 40,
+      "title": "3. Slot machine",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "Style.dc.html": {
+      "h": 675,
+      "page": "game-show",
+      "title": "Style tile",
+      "w": 880,
+      "x": 620,
+      "y": 1084
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-13T20:45:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "page": "game-show",
+    "view": "canvas"
+  },
+  "noteOrder": [
+    "t1",
+    "n1",
+    "t2",
+    "t3",
+    "n2"
+  ],
+  "notes": {
+    "n1": {
+      "fill": "green",
+      "page": "game-show",
+      "text": "Elves here are placeholders.\n\nPairings shown (Claire to Miles) are a made-up sample, not real assignments.\n\nPress Play on any phone screen to click through the flow and try the slot machine.",
+      "w": 300,
+      "x": 1880,
+      "y": 0
+    },
+    "n2": {
+      "fill": "green",
+      "page": "finder",
+      "text": "Pick a name from the dropdown, then press Cousin finder (or pull the lever). One reel spins and stops on the match.\n\nThe reel never shows your own name or your sibling's: Jack/Jo, Claire/Sam, Isabel/Felicity, Felix/Miles.\n\nResults here are practice only.",
+      "w": 300,
+      "x": 1560,
+      "y": 0
+    },
+    "t1": {
+      "kind": "title1",
+      "maxW": 1800,
+      "page": "game-show",
+      "text": "Concept A: Christmas Game Show, phone screens",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "t2": {
+      "kind": "title1",
+      "maxW": 1800,
+      "page": "game-show",
+      "text": "Share card and style tile",
+      "w": 240,
+      "x": 0,
+      "y": 800
+    },
+    "t3": {
+      "kind": "title1",
+      "maxW": 1480,
+      "page": "finder",
+      "text": "Saved idea: one-reel Cousin finder, no elves",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Pick.dc.html",
+    "Slots.dc.html",
+    "Reveal.dc.html",
+    "Card.dc.html",
+    "Style.dc.html",
+    "Elf.dc.html",
+    "Finder.dc.html",
+    "Result.dc.html",
+    "FinderCard.dc.html"
+  ],
+  "pages": [
+    {
+      "id": "game-show",
+      "name": "Original Game Show (two reels)"
+    },
+    {
+      "id": "finder",
+      "name": "Saved idea: one-reel Cousin finder"
+    }
+  ],
+  "title": "Merry Christmas, Cousins! design mockups"
+}

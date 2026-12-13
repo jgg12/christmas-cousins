@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Style tile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Lilita+One&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 880px; height: 675px; box-sizing: border-box; padding: 40px; background: #FFF6E5; font-family: Fredoka, system-ui, sans-serif; color: #3A2418; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px">
+<div style="display: flex; flex-direction: column; gap: 26px">
+<div>
+<h2 style="margin: 0 0 12px; font-size: 18px; font-weight: 700; color: #1F6B3A">Colors</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{swatches}}" as="w" hint-placeholder-count="6">
+<div style="border-radius: 16px; overflow: hidden; background: #FFFDF7; box-shadow: 0 0 0 2px #E9D7B4">
+<div style="height: 54px; background: {{w.hex}}"></div>
+<div style="padding: 6px 10px; font-size: 14px; line-height: 1.3"><strong>{{w.name}}</strong><br>{{w.hex}}<br>{{w.use}}</div>
+</div>
+</sc-for>
+</div>
+</div>
+<div>
+<h2 style="margin: 0 0 10px; font-size: 18px; font-weight: 700; color: #1F6B3A">Type</h2>
+<p style="margin: 0; font-family: 'Lilita One', Fredoka, sans-serif; font-size: 46px; line-height: 1; color: #C8102E">Lilita One</p>
+<p style="margin: 4px 0 12px; font-size: 15px">Titles, names, buttons. Chunky like the poster lettering.</p>
+<p style="margin: 0; font-size: 26px; font-weight: 600; color: #1F6B3A">Fredoka 400 to 700</p>
+<p style="margin: 4px 0 0; font-size: 15px">Body text, 18 px on phones, never below 16 px.</p>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 26px">
+<div>
+<h2 style="margin: 0 0 12px; font-size: 18px; font-weight: 700; color: #1F6B3A">Buttons</h2>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<a href="#" style="display: flex; align-items: center; justify-content: center; height: 60px; border-radius: 30px; background: #C8102E; color: #fff; text-decoration: none; font-family: 'Lilita One', Fredoka, sans-serif; font-size: 24px; box-shadow: 0 5px 0 #8E0B20">Let's Get Started!</a>
+<div style="display: flex; gap: 12px">
+<a href="#" style="flex: 1; display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 26px; background: #1F6B3A; color: #fff; text-decoration: none; font-weight: 700; font-size: 18px; box-shadow: 0 4px 0 #14492A">Spin again</a>
+<a href="#" style="flex: 1; display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 26px; background: #FFFDF7; color: #1F6B3A; border: 3px solid #1F6B3A; box-sizing: border-box; text-decoration: none; font-weight: 700; font-size: 18px">Back to start</a>
+</div>
+</div>
+</div>
+<div>
+<h2 style="margin: 0 0 12px; font-size: 18px; font-weight: 700; color: #1F6B3A">Badge, ribbon, sticker</h2>
+<div style="display: flex; align-items: center; gap: 22px">
+<div style="flex: 1; background: #FFFDF7; border-radius: 26px; box-shadow: 0 0 0 5px #fff, 0 7px 0 5px #E9D7B4; padding: 18px 10px; text-align: center">
+<p style="margin: 0; font-family: 'Lilita One', Fredoka, sans-serif; font-size: 28px; line-height: 1; color: #1F6B3A">Secret</p>
+<p style="margin: 0; font-family: 'Lilita One', Fredoka, sans-serif; font-size: 34px; line-height: 1; color: #C8102E">Santa!</p>
+<div style="margin: 10px auto 0; width: 170px; background: #1F6B3A; color: #fff; font-weight: 700; font-size: 16px; padding: 6px 0; clip-path: polygon(0 0, 100% 0, 92% 50%, 100% 100%, 0 100%, 8% 50%)">Ribbon label</div>
+</div>
+<div style="width: 96px; height: 96px; border-radius: 50%; background: #1F6B3A; transform: rotate(10deg); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 0 #14492A; flex: none">
+<div style="width: 82px; height: 82px; border-radius: 50%; border: 2px dashed #FFFDF7; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; font-weight: 700; font-size: 15px; line-height: 1.1">8 cousins,<br>1 secret!</div>
+</div>
+</div>
+</div>
+<div>
+<h2 style="margin: 0 0 8px; font-size: 18px; font-weight: 700; color: #1F6B3A">Contrast on cream</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.5">Red text 5.5:1, green text 6.1:1, brown body text 13.5:1, white on red 5.9:1, white on green 6.5:1. Gold is decoration only (1.8:1), never text.</p>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":880,"height":675}}'>
+class Component extends DCLogic {
+renderVals() {
+return { swatches: [
+{ name: 'Santa red', hex: '#C8102E', use: 'Main buttons, names' },
+{ name: 'Pine green', hex: '#1F6B3A', use: 'Titles, ribbons' },
+{ name: 'Cream', hex: '#FFF6E5', use: 'Backgrounds' },
+{ name: 'Gold', hex: '#E8B33A', use: 'Trim, bulbs, glow' },
+{ name: 'Cocoa brown', hex: '#3A2418', use: 'Body text' },
+{ name: 'Deep red', hex: '#8E0B20', use: 'Button shadows' }
+] };
+}
+}
+</script>
+</body>
+</html>

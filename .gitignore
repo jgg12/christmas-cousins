@@ -1,0 +1,6 @@
+.DS_Store
+node_modules/
+*.log
+.env
+# Original photos never go in this repo
+photos/
