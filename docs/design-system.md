@@ -33,6 +33,14 @@ Contrast on cream: red text 5.5:1, green text 6.1:1, brown text 13.5:1. White on
 - **Slot machine:** red cabinet with gold trim, chasing light bulbs, a "Giving Slots" sign, cream reel windows, and a candy-cane lever.
 - **Garland:** dark green circles along a wave, with red ornaments and warm string lights.
 
+## Sound
+
+On by default, unlocked by the "Let's Get Started!" tap, with a speaker button to mute. All sounds are made in code with the Web Audio API.
+
+- **Tick:** one very short click per name rolling past, slowing down with the reel.
+- **Ding ding!:** two bright notes when the reel stops.
+- **Jingle:** about 3 seconds, the opening of the "Jingle Bells" chorus (public domain), played with the confetti.
+
 ## Rules
 
 - Never use the words "buy" or "buying". Say "giving a gift to" so a homemade gift counts too.

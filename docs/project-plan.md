@@ -17,7 +17,7 @@ We are building a small, static Christmas website where each of eight cousins pi
 - **Slot machine reveal.** Two reels: the left one always shows the giver, the right one spins through names and stops on that cousin's match. This replaces the wheel as the main reveal (see section 6).
 - **Personal elves.** Eight elf illustrations in one shared style, based on photos of the cousins.
 - **Kid-friendly on phones.** Portrait first, big buttons (44 px or larger), text 16 px or larger, no sideways scrolling, fast loading.
-- **Accessible.** Keyboard use, screen reader announcement of the result, reduced-motion option, sound off by default.
+- **Accessible.** Keyboard use, screen reader announcement of the result, reduced-motion option, and a mute button on every screen.
 - **Shareable card.** A downloadable PNG card for each cousin that reads well in a text message.
 - **Simple tech.** HTML, CSS, and plain JavaScript with JSON data files. Built and previewed as a Claude artifact, then exported to GitHub Pages. No frameworks, tracking, or backend.
 - **Reusable.** Next year, change the year, names, elves, and pairings in data files without touching code.
@@ -42,7 +42,7 @@ Seven phases, each ending with your approval before the next one starts. No code
 
 ## 3. Technical architecture
 
-A plain static site: one HTML page, a few CSS and JS files, two JSON data files, and image/audio assets. The browser does all the work. Nothing runs on a server.
+A plain static site: one HTML page, a few CSS and JS files, two JSON data files, and image assets. Sounds are made in code, so there are no audio files. The browser does all the work. Nothing runs on a server.
 
 | Layer | What it does | Files |
 | --- | --- | --- |
@@ -52,7 +52,7 @@ A plain static site: one HTML page, a few CSS and JS files, two JSON data files,
 | Slot machine | Shows the giver in the left reel, spins the right reel, and stops it on the approved match | `js/slots.js` |
 | Reveal | Confetti, snow, recipient elf, screen reader announcement | `js/reveal.js` |
 | Share card | Draws the gift card on a Canvas, saves it as PNG, opens the phone's share sheet | `js/share.js` |
-| Sound | Optional reel clicks and a jingle, muted until tapped on | `js/sound.js` |
+| Sound | Reel ticks, a "ding ding!", and a jingle, made with the Web Audio API. On by default, with a mute button | `js/sound.js` |
 | Styling | Theme colors and fonts as CSS custom properties, layout, animations | `css/theme.css`, `css/styles.css`, `css/animations.css` |
 
 **How it flows:** page loads, `app.js` reads both JSON files, the visitor picks their elf, `slots.js` looks up that cousin's recipient and spins to it, `reveal.js` celebrates, `share.js` makes the card.
@@ -86,7 +86,7 @@ christmas-cousins/
 │   ├── slots.js            # two-reel slot machine
 │   ├── reveal.js           # celebration + announcement
 │   ├── share.js            # PNG gift card
-│   └── sound.js            # optional sound, off by default
+│   └── sound.js            # ticks, ding, and jingle, made in code
 ├── data/
 │   ├── config.json         # points to the active year
 │   └── 2026/
@@ -97,7 +97,6 @@ christmas-cousins/
 │   │   ├── elves/          # jack.webp, jo.webp ... (+ .png fallback)
 │   │   ├── backgrounds/
 │   │   └── decorations/    # ornaments, holly, bow, candy cane
-│   ├── audio/              # reel-tick.mp3, jingle.mp3
 │   └── icons/              # favicon, share preview image
 ├── tools/
 │   ├── generate-assignments.js   # run once with Node
@@ -145,7 +144,7 @@ Four screens, one tap each, designed for a phone held upright. Each screen fits 
 - Cream badge title card (from your Secret Santa reference): **Merry Christmas, Cousins!** in green and red, with a bow and holly on top and a green ribbon banner below reading "Christmas Gift Exchange 2026".
 - A row of the eight elves peeking over the bottom edge, with gentle falling snow and twinkling lights behind.
 - Message: "Find out which cousin you're giving a special Christmas gift to this year!"
-- Big red **Let's Get Started!** button. A small sound toggle (off by default) sits in the corner.
+- Big red **Let's Get Started!** button. Tapping it also unlocks sound for the rest of the visit, because phones block sound until someone taps. A small speaker button in the corner mutes it.
 
 ### Screen 2: Who are you?
 
@@ -165,6 +164,7 @@ Four screens, one tap each, designed for a phone held upright. Each screen fits 
 - A big **Spin!** button under the reels. Tapping it or pulling the lever does the same thing.
 - The spin lasts about 6 seconds: fast start, slow stop. After a pause of about a second on the matched name, the gift reveal opens by itself. There is no extra button to tap.
 - The button greys out from the spin until the reveal opens, so double taps can't start a second spin.
+- **Sound:** one tick for each name that rolls past, slowing down with the reel, then "ding ding!" when it stops.
 - Claire's own name never appears on the right reel.
 - **Reduced motion or no animation:** the reels skip the spin and fade straight to the result.
 
@@ -173,7 +173,7 @@ Four screens, one tap each, designed for a phone held upright. Each screen fits 
 ### Screen 4: Reveal
 
 - "Merry Christmas, Claire!" then "You're giving a Christmas gift to..." then the recipient's name in very large type (about 56 px) with their elf popping out of a gift box.
-- Confetti burst (one time, no flashing), snow, and wrapped presents along the bottom. Optional jingle if sound is on.
+- Confetti burst (one time, no flashing), snow, and wrapped presents along the bottom. A short jingle plays with the confetti: the opening of the "Jingle Bells" chorus, which is in the public domain.
 - Message: "Time to find or make the perfect Christmas gift! Remember, it's a secret!"
 - Three buttons: **Spin again** (same answer), **Save my gift card**, **Back to start**.
 - Screen readers hear: "Claire, you are giving a gift to Miles."
@@ -184,6 +184,12 @@ Four screens, one tap each, designed for a phone held upright. Each screen fits 
 - 1080 x 1350 px (portrait, fits a phone screen in a text thread).
 - Badge title on top, giver elf and recipient elf side by side with a gold arrow, then "Claire, you're giving a gift to Miles this year!" in large type.
 - Saved with one tap, or sent through the phone's share sheet where supported.
+
+### Sound rules
+
+- Sound is on by default, starts with the **Let's Get Started!** tap, and stays on for the visit. The speaker button mutes every sound, and the choice carries across screens.
+- Spinning again or leaving the screen stops any sound still playing, so sounds never overlap.
+- iPhones usually mute web sound when silent mode is on. Still to decide: leave it that way, or try `navigator.audioSession.type = 'playback'`, which can play sound even in silent mode on phones that support it.
 
 ## 7. Three visual design concepts
 
