@@ -15,7 +15,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { randomInt } = require('node:crypto');
-const { assignmentsFile, checkParticipants, loadParticipants, validatePairs } = require('./validate-assignments.js');
+const { assignmentsFile, checkParticipants, loadParticipants, scramble, validatePairs } = require('./validate-assignments.js');
 
 const MODES = ['loop', 'random'];
 
@@ -64,10 +64,11 @@ function generatePairs(config, { mode = 'loop', maxTries = MAX_TRIES } = {}) {
   throw new Error(`No valid draw found after ${maxTries.toLocaleString('en-US')} tries. The sibling rules probably leave someone with no possible match.`);
 }
 
+// Pairings are always saved scrambled, so a readable list never ends up in Git.
 // "approved" stays null until someone has reviewed the draw and fills in the date.
 function saveAssignments(file, { year, mode, pairs }, { force = false } = {}) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  const text = `${JSON.stringify({ year, mode, approved: null, pairs }, null, 2)}\n`;
+  const text = `${JSON.stringify({ year, mode, approved: null, scrambled: scramble(pairs) }, null, 2)}\n`;
   try {
     // "wx" refuses to open a file that already exists.
     fs.writeFileSync(file, text, { flag: force ? 'w' : 'wx' });

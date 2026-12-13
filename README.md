@@ -31,7 +31,7 @@ To try it on a phone on the same Wi-Fi, run `npm run start:phone` instead and op
 
 ## What's here
 
-- `index.html` has all four screens. `css/` has the styling, with colors and fonts in `css/theme.css`.
+- `index.html` has all four screens. `css/` has the styling, with colors and sizes in `css/theme.css`. The two fonts are in `assets/fonts/` with their licenses, so the site makes no outside requests.
 - `js/` has one file per job: `app.js` (screens), `data.js` (looks up the pairings), `slots.js` (slot machine), `reveal.js`, `share.js` (gift card), `sound.js`, and `elves.js`.
 - `assets/images/decorations/` has the garland, bow, and gifts.
 
@@ -41,7 +41,7 @@ To try it on a phone on the same Wi-Fi, run `npm run start:phone` instead and op
   - Approved flow: `Main` (welcome), `Pick` (who are you?), `Slots` (two-reel slot machine), `Reveal`, `Card` (share card), `Style` (style tile), and `Elf` (placeholder elf).
   - Saved backup idea: `Finder`, `Result`, and `FinderCard`, a one-reel "Cousin finder" with a name dropdown and no elves.
 - `data/participants.json` has the year, the cousins' names, the sibling pairs who can't get each other, and each elf's colors.
-- `data/2026/assignments.json` has the approved pairings. Don't open it if you want to stay surprised.
+- `data/2026/assignments.json` has the approved pairings, scrambled so nobody reads them by accident. This isn't real security: anyone who knows how can decode them.
 - `tools/` has the script that draws the pairings, the script that checks them, and their tests.
 
 ## Pairing tools
@@ -63,11 +63,10 @@ When someone texts the link, phones show `assets/images/link-preview.jpg`. The t
 
 To remake the picture for a new year or new elves, run `npm start`, open <http://localhost:8000/design/social-card.html>, and save it as a 1200 x 630 JPEG.
 
-## Before launch
+## Next year
 
-- **Fonts:** Lilita One and Fredoka load from Google Fonts for now. The plan is to keep copies in this repo, so the site makes no outside requests.
-- **Next year:** change the year and names in `data/participants.json`, then make a new draw. This year's pairings stay in `data/2026/`.
+Change the year and names in `data/participants.json`, then make a new draw. This year's pairings stay in `data/2026/`.
 
 ## Next step
 
-Phase 6: test on real iPhones and Android phones. Before pushing to a public GitHub repo, decide how to hide the pairings: `data/2026/assignments.json` lists them in plain text, and so does the Git history.
+Phase 6: test on real iPhones and Android phones. Then Phase 7: publish at `https://jgg12.github.io/christmas-cousins/`.

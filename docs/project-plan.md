@@ -63,7 +63,7 @@ A plain static site: one HTML page, a few CSS and JS files, two JSON data files,
 
 - **Slot reels:** HTML elements moved with CSS transforms (not a canvas), so names stay crisp and readable by screen readers. Easing gives a fast start and a slow, suspenseful stop.
 - **Share card:** drawn with the Canvas API, saved with `toBlob`. On phones that support it, the Web Share API opens the share sheet so kids can text the card. Otherwise it downloads.
-- **Fonts:** two Google Fonts at most (see section 7), loaded with `font-display: swap`, or self-hosted to skip outside requests.
+- **Fonts:** Lilita One and Fredoka, kept in `assets/fonts/` and loaded with `font-display: swap`, so there are no outside requests.
 - **Images:** elves as WebP with PNG fallback, about 400 x 400 px, under 60 KB each.
 - **No tracking:** no analytics, cookies, or outside scripts. A `noindex` meta tag and a `robots.txt` discourage search engines.
 
@@ -79,7 +79,8 @@ christmas-cousins/
 ├── robots.txt              # asks search engines not to index
 ├── README.md               # how to run, update, and redeploy
 ├── css/
-│   ├── theme.css           # colors, fonts, spacing (custom properties)
+│   ├── fonts.css           # the two fonts
+│   ├── theme.css           # colors, sizes (custom properties)
 │   ├── styles.css          # layout and components
 │   ├── animations.css      # snow, lights, confetti, reel motion
 │   └── responsive.css      # tablet and desktop adjustments
@@ -135,6 +136,8 @@ The pairings are picked once, on your computer, and saved in a file. The website
   "pairs": { "Claire": "Miles", "Miles": "Jo" }
 }
 ```
+
+In the real file, `pairs` is replaced by `scrambled`, which holds the same thing in Base64.
 
 **One honest caveat:** because the site is static, the answers live in a file anyone tech-savvy could open. I'll scramble the names in the file (simple encoding) so a curious cousin can't read it at a glance, but that is a speed bump, not a lock. See section 8.
 
@@ -237,7 +240,7 @@ All three use pieces of both references you shared: the **bold poster** (big red
 - [x] **2. Design direction:** Concept A, Christmas Game Show. Mockups approved 2026-12-13.
 - [x] **3. Reveal:** two-reel slot machine replaces the wheel. A one-reel "Cousin finder" version is saved on its own page of the design canvas as a backup idea.
 - [ ] **4. Elves:** the site uses the placeholder elves for now. Decide whether to keep them, make personalized ones (needs photos), or drop them for names only.
-- [ ] **5. Peeking protection:** honor system (simplest), or a short code word per cousin given privately by text (recommended, about 10 minutes of extra work, still not true security).
+- [x] **5. Peeking protection:** honor system, chosen 2026-12-13. The choices were honor system (simplest), or a short code word per cousin given privately by text (recommended, about 10 minutes of extra work, still not true security).
 - [x] **6. Pairing style:** one big loop, chosen 2026-12-13. The choices were one big loop with no two cousins swapping gifts (recommended), or fully random, where two cousins might give to each other. Sibling rules apply either way.
 - [ ] **7. Extras on the reveal screen:** spending limit, exchange date, or wish-list hint? Tell me if any should appear.
-- [ ] **8. GitHub account and repo name** to publish under. The local folder is `~/Code/christmas-cousins`.
+- [x] **8. GitHub account and repo name:** `jgg12/christmas-cousins`, at `https://jgg12.github.io/christmas-cousins/`.

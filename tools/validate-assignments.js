@@ -64,6 +64,22 @@ function loadParticipants(file = PARTICIPANTS_FILE) {
   return config;
 }
 
+// The pairings are saved "scrambled" (Base64), so nobody reads them by accident while
+// looking through the files. It is not security: anyone who tries can decode it.
+function scramble(pairs) {
+  return Buffer.from(JSON.stringify(pairs), 'utf8').toString('base64');
+}
+
+// Reads both kinds of file: "scrambled", or plain "pairs".
+function readPairs(assignments) {
+  if (typeof assignments?.scrambled !== 'string') return assignments?.pairs;
+  try {
+    return JSON.parse(Buffer.from(assignments.scrambled, 'base64').toString('utf8'));
+  } catch {
+    throw new Error('The scrambled pairings could not be read. The file may be damaged.');
+  }
+}
+
 // Sibling rules apply in both directions.
 function areSiblings(a, b, siblings) {
   return siblings.some(([x, y]) => (a === x && b === y) || (a === y && b === x));
@@ -112,7 +128,7 @@ function main(args) {
   const file = args[0] ? path.resolve(args[0]) : assignmentsFile(config.year);
   const assignments = readJson(file);
 
-  const errors = validatePairs(assignments?.pairs, config);
+  const errors = validatePairs(readPairs(assignments), config);
   if (assignments?.year !== config.year) {
     errors.unshift(`Year is ${assignments?.year}, but participants.json says ${config.year}.`);
   }
@@ -123,7 +139,7 @@ function main(args) {
   console.log(`Pairings passed: ${config.participants.length} givers, ${config.participants.length} recipients, no self, sibling, or duplicate matches.`);
 }
 
-module.exports = { areSiblings, assignmentsFile, checkParticipants, loadParticipants, validatePairs };
+module.exports = { areSiblings, assignmentsFile, checkParticipants, loadParticipants, readPairs, scramble, validatePairs };
 
 if (require.main === module) {
   try {

@@ -9,7 +9,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { test } = require('node:test');
 const { generatePairs, parseArgs, saveAssignments } = require('./generate-assignments.js');
-const { areSiblings, checkParticipants, loadParticipants, validatePairs } = require('./validate-assignments.js');
+const { areSiblings, checkParticipants, loadParticipants, readPairs, validatePairs } = require('./validate-assignments.js');
 
 const DRAWS = 10_000;
 const config = loadParticipants();
@@ -94,7 +94,12 @@ test('a saved draw is never replaced without force', (t) => {
 
   saveAssignments(file, draw);
   const first = fs.readFileSync(file, 'utf8');
-  assert.deepEqual(JSON.parse(first), { ...draw, approved: null });
+  const saved = JSON.parse(first);
+  assert.equal(saved.approved, null);
+  assert.ok(!first.includes('Ann'), 'names are not readable in the file');
+  assert.deepEqual(readPairs(saved), goodPairs);
+  assert.deepEqual(readPairs({ pairs: goodPairs }), goodPairs, 'plain files still work');
+  assert.throws(() => readPairs({ scrambled: 'oops' }), /could not be read/);
 
   assert.throws(() => saveAssignments(file, { ...draw, mode: 'random' }), /already exists/);
   assert.equal(fs.readFileSync(file, 'utf8'), first);
