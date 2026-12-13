@@ -9,7 +9,7 @@ A small Christmas gift exchange website for eight cousins. Each cousin picks the
 | 1. Planning | Approved |
 | 2. Visual design (Concept A, Christmas Game Show) | Approved December 13, 2026 |
 | 3. Elf illustrations | Open: see decision 4 in the plan |
-| 4. Gift pairings | Tools ready; pairings not drawn yet |
+| 4. Gift pairings | Drawn, checked, and approved December 13, 2026 |
 | 5. Build | Not started |
 | 6. Testing | Not started |
 | 7. GitHub Pages launch | Not started |
@@ -39,4 +39,4 @@ The default draw is one big loop, so no two cousins give to each other. Add `--m
 
 ## Next step
 
-Phase 4: generate the pairings once with the sibling rules, check them, and get approval. The site code (Phase 5) comes after that.
+Phase 5: build the site. Before pushing to a public GitHub repo, decide how to hide the pairings: `data/2026/assignments.json` lists them in plain text, and so does the Git history.
