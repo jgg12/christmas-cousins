@@ -30,7 +30,7 @@ Contrast on cream: red text 5.5:1, green text 6.1:1, brown text 13.5:1. White on
 - **Sticker:** green circle with a dashed cream inner ring, tilted about 12 degrees ("8 cousins, 1 secret!").
 - **Primary button:** red, 60 to 64 px tall, fully rounded, with a 5 to 6 px deep-red shadow under it.
 - **Secondary button:** green fill, or cream with a 3 px green border.
-- **Slot machine:** red cabinet with gold trim, chasing light bulbs, a "Santa's Gift Slots" sign, cream reel windows, and a candy-cane lever.
+- **Slot machine:** red cabinet with gold trim, chasing light bulbs, a "Giving Slots" sign, cream reel windows, and a candy-cane lever.
 - **Garland:** dark green circles along a wave, with red ornaments and warm string lights.
 
 ## Rules
