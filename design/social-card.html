@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- The picture people see when the link is texted. Not part of the site itself.
+     To remake it (for a new year or new elves), see "Link preview picture" in README.md. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Link preview picture</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&amp;family=Lilita+One&amp;display=block">
+  <link rel="stylesheet" href="../css/theme.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    body { position: relative; width: 1200px; height: 630px; overflow: hidden; background: var(--cream); text-align: center; }
+    .garland { position: absolute; top: -34px; width: 602px; }
+    .badge { position: absolute; top: 120px; left: 190px; width: 820px; padding: 50px 0 34px; border-radius: 60px; background: var(--badge-cream); box-shadow: 0 0 0 10px #fff, 0 16px 0 10px var(--cream-shadow); }
+    .bow { position: absolute; top: -66px; left: 50%; width: 270px; transform: translateX(-50%); }
+    h1 { font: 400 78px/1 var(--font-title); color: var(--green); }
+    h1 span { display: block; font-size: 140px; line-height: .98; color: var(--red); }
+    .ribbon { width: 540px; margin: 14px auto 0; padding: 11px 0; background: var(--green); color: #fff; font: 700 38px/1.2 var(--font-body); clip-path: polygon(0 0, 100% 0, 95% 50%, 100% 100%, 0 100%, 5% 50%); }
+    .snowbank { position: absolute; left: 0; bottom: 0; width: 1200px; height: 150px; }
+    .elves { position: absolute; left: 30px; right: 30px; bottom: -22px; display: flex; justify-content: space-between; }
+    .elves img { width: 118px; }
+  </style>
+</head>
+<body>
+  <img class="garland" style="left: 0" src="../assets/images/decorations/garland.svg" alt="">
+  <img class="garland" style="left: 598px" src="../assets/images/decorations/garland.svg" alt="">
+  <div class="badge">
+    <img class="bow" src="../assets/images/decorations/bow.svg" alt="">
+    <h1>Merry Christmas, <span>Cousins!</span></h1>
+    <p class="ribbon">Gift Exchange <b id="year"></b></p>
+  </div>
+  <img class="snowbank" src="../assets/images/decorations/snowbank.svg" alt="">
+  <div class="elves" id="elves"></div>
+  <script type="module">
+    import { makeElves } from '../js/elves.js';
+    const cousins = await (await fetch('../data/participants.json')).json();
+    document.getElementById('year').textContent = cousins.year;
+    for (const picture of makeElves(cousins).values()) {
+      const elf = new Image();
+      elf.src = picture;
+      document.getElementById('elves').append(elf);
+    }
+  </script>
+</body>
+</html>

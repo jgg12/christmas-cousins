@@ -57,6 +57,12 @@ These need [Node.js](https://nodejs.org) and nothing else.
 
 The default draw is one big loop, so no two cousins give to each other. Add `--mode=random` to allow swaps.
 
+## Link preview picture
+
+When someone texts the link, phones show `assets/images/link-preview.jpg`. The tags at the top of `index.html` point to it at `https://jgg12.github.io/christmas-cousins/`. If the site ends up at a different address, change it there.
+
+To remake the picture for a new year or new elves, run `npm start`, open <http://localhost:8000/design/social-card.html>, and save it as a 1200 x 630 JPEG.
+
 ## Before launch
 
 - **Fonts:** Lilita One and Fredoka load from Google Fonts for now. The plan is to keep copies in this repo, so the site makes no outside requests.
