@@ -79,11 +79,13 @@ button:focus-visible,a:focus-visible{outline:4px solid #E8B33A;outline-offset:3p
 <div style="position: absolute; top: 574px; left: 24px; right: 24px; text-align: center">
 <button onClick="{{spin}}" disabled="{{busy}}" style="{{btnStyle}}">{{btnLabel}}</button>
 <p aria-live="polite" style="margin: 14px 0 0; font-size: 18px; font-weight: 600; min-height: 26px">{{status}}</p>
-<sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
-<a href="Reveal.dc.html" style="margin-top: 10px; display: flex; align-items: center; justify-content: center; height: 56px; border-radius: 28px; background: #C8102E; color: #fff; text-decoration: none; font-family: 'Lilita One', Fredoka, sans-serif; font-size: 22px; box-shadow: 0 5px 0 #8E0B20">Open my gift!</a>
-</sc-if>
 </div>
 <p style="position: absolute; bottom: 10px; left: 0; right: 0; margin: 0; text-align: center; font-size: 13px; color: #6B5444">Sample result for this mockup only</p>
+<sc-if value="{{revealed}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 5">
+<dc-import name="Reveal" hint-size="390px,844px"></dc-import>
+</div>
+</sc-if>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
@@ -101,7 +103,7 @@ for (let r = 0; r < 5; r++) others.forEach((n) => right.push({ name: n, hat: hat
 const row = 70, pad = 40;
 const lt = 16 + names.indexOf(giver), rt = 28 + others.indexOf(sample);
 const ph = this.state.phase;
-const moved = ph === 'spin' || ph === 'done';
+const moved = ph === 'spin' || ph === 'done' || ph === 'reveal';
 const reel = (target, secs) => 'transform: translateY(' + (moved ? pad - target * row : pad) + 'px); transition: ' + (moved ? 'transform ' + secs + 's cubic-bezier(.12,.6,.18,1)' : 'none') + ';';
 const bulbs = [];
 const W = 306, H = 360;
@@ -115,7 +117,8 @@ this.timers.forEach(clearTimeout);
 this.setState({ phase: 'reset' });
 this.timers = [
 setTimeout(() => this.setState({ phase: 'spin' }), 60),
-setTimeout(() => this.setState({ phase: 'done' }), 4900)
+setTimeout(() => this.setState({ phase: 'done' }), 4700),
+setTimeout(() => this.setState({ phase: 'reveal' }), 5600)
 ];
 };
 return {
@@ -124,7 +127,7 @@ leftStyle: reel(lt, 1.8), rightStyle: reel(rt, 4.4),
 bulbs: bulbs.map(([x, y], i) => ({ style: 'position: absolute; left: ' + x + 'px; top: ' + y + 'px; width: 12px; height: 12px; border-radius: 6px; background: ' + (i % 2 ? '#FFFDF7' : '#FFE08A') + '; box-shadow: 0 0 6px #FFE08A;' + (busy ? ' animation: blink .45s ' + (i % 2 ? '.22s' : '0s') + ' infinite;' : '') })),
 coins: [1, 2, 3, 4, 5],
 leverStyle: 'transform-origin: 19px 170px; transition: transform .35s; transform: rotate(' + (busy ? '28deg' : '0deg') + ');',
-busy,
+busy, revealed: ph === 'reveal',
 btnLabel: busy ? 'Spinning...' : (ph === 'done' ? 'Spin again' : 'Spin!'),
 btnStyle: 'width: 100%; height: 68px; border-radius: 34px; border: 0; cursor: ' + (busy ? 'default' : 'pointer') + '; background: ' + (busy ? '#7D9C88' : '#1F6B3A') + '; color: #fff; font-family: Lilita One, Fredoka, sans-serif; font-size: 30px; box-shadow: 0 6px 0 #14492A;',
 status: ph === 'done' ? 'Ding ding! The reels have stopped.' : (busy ? 'Here we go...' : 'Tap Spin or pull the lever!'),

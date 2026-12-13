@@ -151,7 +151,7 @@ Four screens, one tap each, designed for a phone held upright. Each screen fits 
 
 - Heading: "Which elf are you?"
 - A 2 x 4 grid of large cards, one per cousin: elf picture plus name in big type. Each card is at least 150 px tall.
-- Tapping a card gives it a gold glow and a check mark, and a bar slides up: "You're Claire? **Yes, that's me!**" with a smaller "Pick again" link.
+- Tapping a card gives it a gold glow and a check mark, and a bar slides up: "You're Claire? **Yes, that's me!**". To change it, tap a different card.
 - Cards are real buttons, so keyboard and screen reader users can pick too.
 
 ### Screen 3: Slot machine (replaces the wheel)
@@ -163,8 +163,8 @@ Four screens, one tap each, designed for a phone held upright. Each screen fits 
   - **Right reel = TO.** Keeps spinning through the other seven elves and names, slows down, ticks past a couple of names for suspense, then stops on Claire's match.
   - A gold arrow between the windows: Claire's elf → recipient's elf.
 - A big **Spin!** button under the reels. Tapping it or pulling the lever does the same thing.
-- About 4 to 5 seconds total: fast start, slow stop, a half-second pause, then the reveal.
-- The button greys out during the spin so double taps can't start a second spin.
+- About 6 seconds total: fast start, slow stop, a pause of about a second on the matched name, then the gift reveal opens by itself. There is no extra button to tap.
+- The button greys out from the spin until the reveal opens, so double taps can't start a second spin.
 - Claire's own name never appears on the right reel.
 - **Reduced motion or no animation:** the reels skip the spin and fade straight to the result.
 
