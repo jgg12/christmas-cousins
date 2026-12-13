@@ -160,10 +160,10 @@ Four screens, one tap each, designed for a phone held upright. Each screen fits 
 - A festive slot machine cabinet: red body, gold trim, light-bulb border that chases around the edge, candy-cane lever on the right side.
 - **Two windows, side by side:**
   - **Left reel = FROM.** Always shows the cousin who picked their name, from the moment the screen opens. It never spins.
-  - **Right reel = TO.** The only reel that spins. It runs through the other seven elves and names, slows down, ticks past a couple of names for suspense, then stops on Claire's match.
+  - **Right reel = TO.** Empty until the spin starts, and the only reel that spins. It runs through the other seven elves and names, slows down, ticks past a couple of names for suspense, then stops on Claire's match.
   - A gold arrow between the windows: Claire's elf → recipient's elf.
 - A big **Spin!** button under the reels. Tapping it or pulling the lever does the same thing.
-- About 6 seconds total: fast start, slow stop, a pause of about a second on the matched name, then the gift reveal opens by itself. There is no extra button to tap.
+- The spin lasts about 6 seconds: fast start, slow stop. After a pause of about a second on the matched name, the gift reveal opens by itself. There is no extra button to tap.
 - The button greys out from the spin until the reveal opens, so double taps can't start a second spin.
 - Claire's own name never appears on the right reel.
 - **Reduced motion or no animation:** the reels skip the spin and fade straight to the result.

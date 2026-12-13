@@ -99,9 +99,9 @@ const hatOf = (n) => (names.indexOf(n) % 2 ? '#C8102E' : '#1F6B3A');
 const others = names.filter((n) => n !== giver);
 const left = [], right = [];
 for (let r = 0; r < 3; r++) names.forEach((n) => left.push({ name: n, hat: hatOf(n) }));
-for (let r = 0; r < 5; r++) others.forEach((n) => right.push({ name: n, hat: hatOf(n) }));
+for (let r = 0; r < 8; r++) others.forEach((n) => right.push({ name: n, hat: hatOf(n) }));
 const row = 70, pad = 40;
-const lt = 16 + names.indexOf(giver), rt = 28 + others.indexOf(sample);
+const lt = 16 + names.indexOf(giver), rt = 7 * others.length + others.indexOf(sample);
 const ph = this.state.phase;
 const moved = ph === 'spin' || ph === 'done' || ph === 'reveal';
 const reel = (target, secs) => 'transform: translateY(' + (moved ? pad - target * row : pad) + 'px); transition: ' + (moved ? 'transform ' + secs + 's cubic-bezier(.12,.6,.18,1)' : 'none') + ';';
@@ -117,13 +117,13 @@ this.timers.forEach(clearTimeout);
 this.setState({ phase: 'reset' });
 this.timers = [
 setTimeout(() => this.setState({ phase: 'spin' }), 60),
-setTimeout(() => this.setState({ phase: 'done' }), 4700),
-setTimeout(() => this.setState({ phase: 'reveal' }), 5600)
+setTimeout(() => this.setState({ phase: 'done' }), 6300),
+setTimeout(() => this.setState({ phase: 'reveal' }), 7200)
 ];
 };
 return {
 left, right,
-leftStyle: 'transform: translateY(' + (pad - lt * row) + 'px);', rightStyle: reel(rt, 4.4),
+leftStyle: 'transform: translateY(' + (pad - lt * row) + 'px);', rightStyle: reel(rt, 6) + ' opacity: ' + (moved ? 1 : 0) + ';',
 bulbs: bulbs.map(([x, y], i) => ({ style: 'position: absolute; left: ' + x + 'px; top: ' + y + 'px; width: 12px; height: 12px; border-radius: 6px; background: ' + (i % 2 ? '#FFFDF7' : '#FFE08A') + '; box-shadow: 0 0 6px #FFE08A;' + (busy ? ' animation: blink .45s ' + (i % 2 ? '.22s' : '0s') + ' infinite;' : '') })),
 coins: [1, 2, 3, 4, 5],
 leverStyle: 'transform-origin: 19px 170px; transition: transform .35s; transform: rotate(' + (busy ? '28deg' : '0deg') + ');',
