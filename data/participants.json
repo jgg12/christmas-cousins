@@ -1,0 +1,10 @@
+{
+  "year": 2026,
+  "participants": ["Jack", "Jo", "Claire", "Sam", "Isabel", "Felicity", "Felix", "Miles"],
+  "siblings": [
+    ["Jack", "Jo"],
+    ["Claire", "Sam"],
+    ["Isabel", "Felicity"],
+    ["Felix", "Miles"]
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "christmas-cousins",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A Christmas gift exchange website for eight cousins",
+  "scripts": {
+    "test": "node --test tools/pairings.test.js"
+  }
+}

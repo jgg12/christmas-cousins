@@ -9,7 +9,7 @@ A small Christmas gift exchange website for eight cousins. Each cousin picks the
 | 1. Planning | Approved |
 | 2. Visual design (Concept A, Christmas Game Show) | Approved December 13, 2026 |
 | 3. Elf illustrations | Open: see decision 4 in the plan |
-| 4. Gift pairings | Not started |
+| 4. Gift pairings | Tools ready; pairings not drawn yet |
 | 5. Build | Not started |
 | 6. Testing | Not started |
 | 7. GitHub Pages launch | Not started |
@@ -21,7 +21,22 @@ A small Christmas gift exchange website for eight cousins. Each cousin picks the
 - `design/mockups/` holds the approved design mockups. These are design files from the Claude design canvas, not the finished site. They need the canvas to render, so view them at the [design canvas](https://claude.ai/artifact/NHe4Kcxv2r4LQ3DMZrg2uc).
   - Approved flow: `Main` (welcome), `Pick` (who are you?), `Slots` (two-reel slot machine), `Reveal`, `Card` (share card), `Style` (style tile), and `Elf` (placeholder elf).
   - Saved backup idea: `Finder`, `Result`, and `FinderCard`, a one-reel "Cousin finder" with a name dropdown and no elves.
+- `data/participants.json` has the year, the cousins' names, and the sibling pairs who can't get each other.
+- `tools/` has the script that draws the pairings, the script that checks them, and their tests.
+
+## Pairing tools
+
+These need [Node.js](https://nodejs.org) and nothing else.
+
+| Command | What it does |
+| --- | --- |
+| `node tools/generate-assignments.js` | Shows a draw on screen and saves nothing. Every run is a new draw. |
+| `node tools/generate-assignments.js --write` | Makes a new draw, shows it, and saves it to `data/2026/assignments.json`. It won't replace a saved draw unless you add `--force`. |
+| `node tools/validate-assignments.js` | Checks the saved draw against the rules without showing it. |
+| `npm test` | Tests the rules on thousands of throwaway draws. |
+
+The default draw is one big loop, so no two cousins give to each other. Add `--mode=random` to allow swaps.
 
 ## Next step
 
-Phase 4: write the pairing tool, generate the pairings once with the sibling rules, check them, and get approval. The site code (Phase 5) comes after that.
+Phase 4: generate the pairings once with the sibling rules, check them, and get approval. The site code (Phase 5) comes after that.
