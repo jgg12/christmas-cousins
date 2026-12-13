@@ -1,0 +1,22 @@
+/* Change the look of the whole site here. */
+:root {
+  --red: #C8102E;
+  --red-dark: #8E0B20;
+  --green: #1F6B3A;
+  --green-dark: #14492A;
+  --cream: #FFF6E5;
+  --badge-cream: #FFFDF7;
+  --cream-shadow: #E9D7B4;
+  --gold: #E8B33A;       /* trim only: too light for text */
+  --gold-dark: #B8902E;
+  --glow: #FFE08A;
+  --brown: #3A2418;
+  --snow: #CFE0E8;
+
+  --font-title: 'Lilita One', 'Arial Rounded MT Bold', sans-serif;
+  --font-body: Fredoka, 'Arial Rounded MT Bold', system-ui, sans-serif;
+
+  --space: 20px;         /* side margin on every screen */
+  --row: 70px;           /* one name on a reel */
+  --reel: 150px;         /* height of a reel window */
+}

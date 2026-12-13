@@ -6,5 +6,15 @@
     ["Claire", "Sam"],
     ["Isabel", "Felicity"],
     ["Felix", "Miles"]
-  ]
+  ],
+  "elves": {
+    "Jack": { "hair": "#7A4A2A", "skin": "#F6CFAE" },
+    "Jo": { "hair": "#E2B25C", "skin": "#EBC09A" },
+    "Claire": { "hair": "#3B2416", "skin": "#F6CFAE" },
+    "Sam": { "hair": "#A0522D", "skin": "#D9A57E" },
+    "Isabel": { "hair": "#2A1A12", "skin": "#F6CFAE" },
+    "Felicity": { "hair": "#C98B4A", "skin": "#EBC09A" },
+    "Felix": { "hair": "#5A3420", "skin": "#F6CFAE" },
+    "Miles": { "hair": "#E2B25C", "skin": "#D9A57E" }
+  }
 }

@@ -1,0 +1,4 @@
+# Asks search engines to stay away. index.html has a "noindex" tag too, which is the
+# one that counts when the site lives at username.github.io/christmas-cousins/.
+User-agent: *
+Disallow: /

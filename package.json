@@ -4,6 +4,8 @@
   "private": true,
   "description": "A Christmas gift exchange website for eight cousins",
   "scripts": {
+    "start": "python3 -m http.server 8000 --bind 127.0.0.1",
+    "start:phone": "python3 -m http.server 8000",
     "test": "node --test tools/pairings.test.js"
   }
 }

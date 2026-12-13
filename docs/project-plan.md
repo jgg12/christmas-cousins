@@ -46,14 +46,16 @@ A plain static site: one HTML page, a few CSS and JS files, two JSON data files,
 
 | Layer | What it does | Files |
 | --- | --- | --- |
-| Data | Cousin names, elf image paths, year, messages | `data/participants.json` |
-| Data | Approved giver to recipient pairs | `data/assignments.json` |
-| App shell | Loads data, switches between the 4 screens, remembers the chosen cousin for the visit | `js/app.js` |
+| Data | Cousin names, sibling pairs, elf colors or images, year | `data/participants.json` |
+| Data | Approved giver to recipient pairs | `data/2026/assignments.json` |
+| Pairing lookup | Loads both files, finds a cousin's match, and makes the fake pairings for test mode | `js/data.js` |
+| Elves | Draws each placeholder elf, or uses an image when there is one | `js/elves.js` |
+| App shell | Switches between the 4 screens, remembers the chosen cousin for the visit | `js/app.js` |
 | Slot machine | Shows the giver in the left reel, spins the right reel, and stops it on the approved match | `js/slots.js` |
 | Reveal | Confetti, snow, recipient elf, screen reader announcement | `js/reveal.js` |
 | Share card | Draws the gift card on a Canvas, saves it as PNG, opens the phone's share sheet | `js/share.js` |
 | Sound | Reel ticks, a "ding ding!", and a jingle, made with the Web Audio API. On by default, with a mute button | `js/sound.js` |
-| Styling | Theme colors and fonts as CSS custom properties, layout, animations | `css/theme.css`, `css/styles.css`, `css/animations.css` |
+| Styling | Theme colors and fonts as CSS custom properties, layout, animations | `css/theme.css`, `css/styles.css`, `css/animations.css`, `css/responsive.css` |
 
 **How it flows:** page loads, `app.js` reads both JSON files, the visitor picks their elf, `slots.js` looks up that cousin's recipient and spins to it, `reveal.js` celebrates, `share.js` makes the card.
 
@@ -82,15 +84,16 @@ christmas-cousins/
 │   ├── animations.css      # snow, lights, confetti, reel motion
 │   └── responsive.css      # tablet and desktop adjustments
 ├── js/
-│   ├── app.js              # screens and data loading
+│   ├── app.js              # screens
+│   ├── data.js             # pairing lookup and test mode
+│   ├── elves.js            # placeholder elves
 │   ├── slots.js            # two-reel slot machine
 │   ├── reveal.js           # celebration + announcement
 │   ├── share.js            # PNG gift card
 │   └── sound.js            # ticks, ding, and jingle, made in code
 ├── data/
-│   ├── config.json         # points to the active year
+│   ├── participants.json   # year, names, sibling rules, elf colors
 │   └── 2026/
-│       ├── participants.json
 │       └── assignments.json
 ├── assets/
 │   ├── images/
@@ -108,7 +111,7 @@ christmas-cousins/
     └── deployment.md
 ```
 
-**Why a folder per year:** next Christmas you add `data/2027/`, change one line in `config.json`, and 2026 stays untouched. That meets the rule about not overwriting past years.
+**Why a folder per year:** next Christmas you update `data/participants.json`, the new draw goes in `data/2027/`, and 2026 stays untouched. That meets the rule about not overwriting past years.
 
 **Not in the repo:** original photos. They stay on your computer (or in Google Drive), never in GitHub.
 
@@ -189,7 +192,7 @@ Four screens, one tap each, designed for a phone held upright. Each screen fits 
 
 - Sound is on by default, starts with the **Let's Get Started!** tap, and stays on for the visit. The speaker button mutes every sound, and the choice carries across screens.
 - Spinning again or leaving the screen stops any sound still playing, so sounds never overlap.
-- iPhones usually mute web sound when silent mode is on. Still to decide: leave it that way, or try `navigator.audioSession.type = 'playback'`, which can play sound even in silent mode on phones that support it.
+- iPhones usually mute web sound when silent mode is on. The site leaves it that way.
 
 ## 7. Three visual design concepts
 
@@ -233,8 +236,8 @@ All three use pieces of both references you shared: the **bold poster** (big red
 - [x] **1. Approve this plan.** Approved 2026-12-13.
 - [x] **2. Design direction:** Concept A, Christmas Game Show. Mockups approved 2026-12-13.
 - [x] **3. Reveal:** two-reel slot machine replaces the wheel. A one-reel "Cousin finder" version is saved on its own page of the design canvas as a backup idea.
-- [ ] **4. Elves:** the approved mockups use placeholder elves. Decide whether to keep them as generic cartoon elves, make personalized ones (needs photos), or drop them for names only.
+- [ ] **4. Elves:** the site uses the placeholder elves for now. Decide whether to keep them, make personalized ones (needs photos), or drop them for names only.
 - [ ] **5. Peeking protection:** honor system (simplest), or a short code word per cousin given privately by text (recommended, about 10 minutes of extra work, still not true security).
-- [ ] **6. Pairing style:** one big loop with no two cousins swapping gifts (recommended), or fully random, where two cousins might give to each other. Sibling rules apply either way.
+- [x] **6. Pairing style:** one big loop, chosen 2026-12-13. The choices were one big loop with no two cousins swapping gifts (recommended), or fully random, where two cousins might give to each other. Sibling rules apply either way.
 - [ ] **7. Extras on the reveal screen:** spending limit, exchange date, or wish-list hint? Tell me if any should appear.
 - [ ] **8. GitHub account and repo name** to publish under. The local folder is `~/Code/christmas-cousins`.

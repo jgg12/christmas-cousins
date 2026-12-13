@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Merry Christmas, Cousins!</title>
+  <meta name="description" content="The cousins' Christmas gift exchange.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1F6B3A">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Lilita+One&amp;display=swap">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <main class="frame">
+    <button class="mute" id="mute" type="button" aria-label="Sound" aria-pressed="true">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+        <path d="M11 5 6 9H3v6h3l5 4z"/>
+        <path class="mute-on" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>
+        <path class="mute-off" d="m22 9-6 6M16 9l6 6"/>
+      </svg>
+    </button>
+
+    <!-- Screen 1: Welcome -->
+    <section class="screen welcome" id="welcome" aria-labelledby="welcome-title">
+      <img class="garland" src="assets/images/decorations/garland.svg" alt="">
+      <div class="snow" aria-hidden="true"></div>
+      <div class="badge">
+        <img class="badge-bow" src="assets/images/decorations/bow.svg" alt="" width="162" height="70">
+        <h1 class="badge-title" id="welcome-title" tabindex="-1">
+          <span class="badge-merry">Merry Christmas, </span><span class="badge-cousins">Cousins!</span>
+        </h1>
+        <p class="ribbon">Gift Exchange <span data-year></span></p>
+        <p class="sticker"><span><span><span data-count>8</span> cousins,<br>1 secret!</span></span></p>
+      </div>
+      <p class="welcome-text">Find out which cousin you're giving a special Christmas gift to this year!</p>
+      <p class="load-error" id="load-error" role="alert" hidden></p>
+      <button class="button button-red button-big" id="start" type="button">Let's Get Started!</button>
+      <div class="elf-row" id="elf-row" aria-hidden="true"></div>
+    </section>
+
+    <!-- Screen 2: Who are you? -->
+    <section class="screen pick" id="pick" aria-labelledby="pick-title" hidden>
+      <header class="pick-header">
+        <button class="back" type="button" data-back-to-start aria-label="Back to start">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <h1 id="pick-title" tabindex="-1">Which elf are you?</h1>
+      </header>
+      <div class="cards" id="cards" role="group" aria-labelledby="pick-title"></div>
+      <div class="confirm">
+        <p id="confirm-text" aria-live="polite">Tap your elf!</p>
+        <button class="button button-red" id="confirm" type="button" hidden>Yes, that's me!</button>
+      </div>
+    </section>
+
+    <!-- Screen 3: Slot machine -->
+    <section class="screen slots" id="slots" aria-labelledby="slots-title" hidden>
+      <h1 id="slots-title" tabindex="-1"><span data-giver></span>, are you ready to find out who you got?</h1>
+      <div class="machine" id="machine">
+        <div class="cabinet">
+          <div id="bulbs" aria-hidden="true"></div>
+          <p class="machine-sign">Giving Slots</p>
+          <div class="reels" aria-hidden="true">
+            <p>From</p><p>To</p>
+            <div class="reel"><div class="strip" id="from-strip"></div></div>
+            <div class="reel"><div class="strip" id="to-strip"></div></div>
+            <svg class="reels-arrow" viewBox="0 0 24 24" width="30" height="30"><path d="M4 12h14m-5-6 6 6-6 6"/></svg>
+          </div>
+          <div class="tray" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+        <button class="lever" id="lever" type="button" aria-label="Pull the lever">
+          <svg viewBox="0 0 52 210" width="52" height="210" aria-hidden="true">
+            <rect x="4" y="150" width="28" height="44" rx="8" fill="#8E0B20"/>
+            <g class="lever-arm">
+              <rect x="14" y="40" width="10" height="130" rx="5" fill="#FFFDF7"/>
+              <path d="M14 56h10M14 76h10M14 96h10M14 116h10M14 136h10" stroke="#C8102E" stroke-width="7"/>
+              <circle cx="19" cy="30" r="20" fill="#C8102E"/>
+              <circle cx="12" cy="23" r="6" fill="#fff" opacity=".5"/>
+            </g>
+          </svg>
+        </button>
+      </div>
+      <div class="spin-area">
+        <button class="button button-green button-big" id="spin" type="button">Spin!</button>
+        <p id="spin-status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- Screen 4: Gift reveal -->
+    <section class="screen reveal" id="reveal" aria-labelledby="reveal-title" hidden>
+      <div class="confetti" id="confetti" aria-hidden="true"></div>
+      <div class="snow" aria-hidden="true"></div>
+      <img class="gifts" src="assets/images/decorations/gifts.svg" alt="">
+      <div class="reveal-text">
+        <h1 id="reveal-title" tabindex="-1">Merry Christmas, <span data-giver></span>!</h1>
+        <p>You're giving a Christmas gift to...</p>
+        <p class="recipient"><span data-recipient></span>!</p>
+      </div>
+      <div class="gift">
+        <img class="gift-sparkle" src="assets/images/decorations/sparkle.svg" alt="">
+        <img class="gift-elf" id="reveal-elf" alt="">
+        <img class="gift-box" src="assets/images/decorations/gift-box.svg" alt="">
+      </div>
+      <p class="message">Time to find or make the perfect Christmas gift! <strong>Remember, it's a secret!</strong></p>
+      <div class="actions">
+        <button class="button button-red" id="save-card" type="button">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg>
+          <span id="save-label">Save my gift card</span>
+        </button>
+        <button class="button button-small button-green" id="again" type="button">Spin again</button>
+        <button class="button button-small button-outline" type="button" data-back-to-start>Back to start</button>
+      </div>
+    </section>
+
+    <p class="sr-only" id="announcer" role="status"></p>
+    <p class="test-badge" id="test-badge" hidden>Test mode: fake pairings</p>
+  </main>
+  <noscript><p class="load-error">This game needs JavaScript. Please turn it on and refresh the page.</p></noscript>
+</body>
+</html>
