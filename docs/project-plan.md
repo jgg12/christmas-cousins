@@ -14,7 +14,7 @@ We are building a small, static Christmas website where each of eight cousins pi
 
 - **Fair pairings.** Everyone gives one gift and gets one gift. Nobody draws themselves or their sibling: Jack and Jo, Claire and Sam, Isabel and Felicity, Felix and Miles can't get each other, in either direction. Pairings are made once, checked, and approved by you before anything goes live.
 - **Same answer every time.** Any phone, any browser, any number of spins: the reels always land on the same cousin.
-- **Slot machine reveal.** Two reels: the left one stops on the giver, the right one spins through names and stops on that cousin's match. This replaces the wheel as the main reveal (see section 6).
+- **Slot machine reveal.** Two reels: the left one always shows the giver, the right one spins through names and stops on that cousin's match. This replaces the wheel as the main reveal (see section 6).
 - **Personal elves.** Eight elf illustrations in one shared style, based on photos of the cousins.
 - **Kid-friendly on phones.** Portrait first, big buttons (44 px or larger), text 16 px or larger, no sideways scrolling, fast loading.
 - **Accessible.** Keyboard use, screen reader announcement of the result, reduced-motion option, sound off by default.
@@ -49,7 +49,7 @@ A plain static site: one HTML page, a few CSS and JS files, two JSON data files,
 | Data | Cousin names, elf image paths, year, messages | `data/participants.json` |
 | Data | Approved giver to recipient pairs | `data/assignments.json` |
 | App shell | Loads data, switches between the 4 screens, remembers the chosen cousin for the visit | `js/app.js` |
-| Slot machine | Builds the two reels, spins them, and stops them on the approved pair | `js/slots.js` |
+| Slot machine | Shows the giver in the left reel, spins the right reel, and stops it on the approved match | `js/slots.js` |
 | Reveal | Confetti, snow, recipient elf, screen reader announcement | `js/reveal.js` |
 | Share card | Draws the gift card on a Canvas, saves it as PNG, opens the phone's share sheet | `js/share.js` |
 | Sound | Optional reel clicks and a jingle, muted until tapped on | `js/sound.js` |
@@ -121,7 +121,7 @@ The pairings are picked once, on your computer, and saved in a file. The website
 2. **Check.** `validate-assignments.js` confirms: 8 givers, 8 recipients, no self-matches, no sibling matches, no duplicates, every name spelled the same as in `participants.json`.
 3. **Approve.** I show you the list privately (in this thread, not on the site). You approve it or ask for a re-roll.
 4. **Save.** The approved list goes into `data/2026/assignments.json`. That file is the single source of truth.
-5. **Spin to the answer.** When Claire pulls the lever, the code first looks up Claire's recipient in the file. Then it works out how far each reel must turn so that name lands in the window, adds a few extra full loops for drama, and animates there. The animation only decides how the result looks, never what it is.
+5. **Spin to the answer.** When Claire pulls the lever, the code first looks up Claire's recipient in the file. Then it works out how far the right reel must turn so that name lands in the window, adds a few extra full loops for drama, and animates there. The animation only decides how the result looks, never what it is.
 6. **Repeat spins.** Every spin runs the same lookup, so it always lands on the same cousin. Refreshing, switching phones, or switching browsers changes nothing because the file doesn't change.
 
 **Example (made up, not real pairings):**
@@ -159,8 +159,8 @@ Four screens, one tap each, designed for a phone held upright. Each screen fits 
 - Heading: "Claire, are you ready to find out who you got?"
 - A festive slot machine cabinet: red body, gold trim, light-bulb border that chases around the edge, candy-cane lever on the right side.
 - **Two windows, side by side:**
-  - **Left reel = FROM.** Shows the giver. It spins briefly and lands on Claire first, to confirm "this is you".
-  - **Right reel = TO.** Keeps spinning through the other seven elves and names, slows down, ticks past a couple of names for suspense, then stops on Claire's match.
+  - **Left reel = FROM.** Always shows the cousin who picked their name, from the moment the screen opens. It never spins.
+  - **Right reel = TO.** The only reel that spins. It runs through the other seven elves and names, slows down, ticks past a couple of names for suspense, then stops on Claire's match.
   - A gold arrow between the windows: Claire's elf → recipient's elf.
 - A big **Spin!** button under the reels. Tapping it or pulling the lever does the same thing.
 - About 6 seconds total: fast start, slow stop, a pause of about a second on the matched name, then the gift reveal opens by itself. There is no extra button to tap.
